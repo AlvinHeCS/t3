@@ -63,6 +63,7 @@ model User {
     accounts      Account[]
     sessions      Session[]
     posts         Post[]
+    tables        Table []
 }
 
 model VerificationToken {
@@ -71,4 +72,12 @@ model VerificationToken {
     expires    DateTime
 
     @@unique([identifier, token])
+}
+
+model Table {
+  id       String @id @default(cuid())
+  rows    Json
+  authorId String
+  author   User @relation(fields: [authorId], references: [id])
+  createdAt DateTime @default(now()) 
 }
